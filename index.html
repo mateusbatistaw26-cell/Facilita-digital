@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facilita Digital</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif}
+header{padding:25px;border-bottom:1px solid #403522;color:#e9c46a;font-size:25px;font-weight:bold}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(#302619,#090b10)}
+h1{font-size:40px}
+h2{text-align:center}
+.gold{color:#e9c46a}
+p{color:#b8bbc5;line-height:1.6}
+section{padding:25px;max-width:1200px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#13161e;border:1px solid #403522;border-radius:18px;padding:25px}
+.price{color:#e9c46a;font-size:26px;font-weight:bold;margin:20px 0}
+button{background:linear-gradient(135deg,#f4d58a,#bd913d);border:0;padding:15px 20px;border-radius:10px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:30px;color:#999}
+</style>
+</head>
+<body>
+
+<header>✦ Facilita Digital</header>
+
+<div class="hero">
+<p>TECNOLOGIA E INOVAÇÃO</p>
+<h1>Transforme suas ideias<br><span class="gold">em realidade.</span></h1>
+<p>Inteligência artificial e soluções digitais em um só lugar.</p>
+<button onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Explorar serviços</button>
+</div>
+
+<section id="servicos">
+<h2>Nossos serviços</h2>
+<div class="grid" id="catalogo"></div>
+</section>
+
+<section>
+<h2>Planos de assinatura</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Plano Premium</h3>
+<div class="price">R$ 19,90/mês</div>
+<p>Ferramentas digitais com limites de utilização.</p>
+<button onclick="aviso()">Conhecer plano</button>
+</div>
+
+<div class="card">
+<h3>Plano Pro</h3>
+<div class="price">R$ 39,90/mês</div>
+<p>Mais recursos para profissionais e empresas.</p>
+<button onclick="aviso()">Conhecer plano</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>Pagamentos via Pix</h2>
+<p>Em breve. Plataforma em desenvolvimento, sem cobranças habilitadas.</p>
+</div>
+</section>
+
+<footer>
+© 2026 Facilita Digital<br>
+Tecnologia para facilitar sua vida.
+</footer>
+
+<script>
+const servicos=[
+["📄","Currículo profissional","Currículos personalizados.","4,90"],
+["📊","Apresentações","Slides modernos e profissionais.","9,90"],
+["📝","Documentos","Arquivos Word e PDF.","4,90"],
+["🎨","Criação de imagens","Artes digitais personalizadas.","5,90"],
+["💌","Convites digitais","Convites para eventos.","4,90"],
+["🤖","Assistente de IA","Assistência inteligente.","9,90"]
+];
+
+servicos.forEach(s=>{
+document.getElementById("catalogo").innerHTML+=`
+<div class="card">
+<h1>${s[0]}</h1>
+<h3>${s[1]}</h3>
+<p>${s[2]}</p>
+<div class="price">R$ ${s[3]}</div>
+<button onclick="aviso()">Conhecer serviço</button>
+</div>`;
+});
+
+function aviso(){
+alert("Funcionalidade em desenvolvimento.");
+}
+</script>
+
+</body>
+</html>
