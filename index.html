@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,19 +7,31 @@
 <title>Facilita Digital</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif}
-header{padding:25px;border-bottom:1px solid #403522;color:#e9c46a;font-size:25px;font-weight:bold}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(#302619,#090b10)}
-h1{font-size:40px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#090b10;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px;border-bottom:1px solid #403522;color:#e9c46a;font-size:24px;font-weight:bold}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(#302619,#090b10)}
+h1{font-size:38px;line-height:1.2}
 h2{text-align:center}
-.gold{color:#e9c46a}
+.gold,.price{color:#e9c46a}
 p{color:#b8bbc5;line-height:1.6}
 section{padding:25px;max-width:1200px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#13161e;border:1px solid #403522;border-radius:18px;padding:25px}
-.price{color:#e9c46a;font-size:26px;font-weight:bold;margin:20px 0}
-button{background:linear-gradient(135deg,#f4d58a,#bd913d);border:0;padding:15px 20px;border-radius:10px;font-weight:bold;cursor:pointer}
-footer{text-align:center;padding:30px;color:#999}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#13161e;border:1px solid #403522;border-radius:20px;padding:25px}
+.emoji{font-size:38px}
+.price{font-size:28px;font-weight:bold;margin:20px 0}
+button{background:linear-gradient(135deg,#f4d58a,#b98b35);color:#17130b;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+footer{text-align:center;padding:35px;color:#999}
+dialog{background:#13161e;color:white;border:1px solid #e9c46a;border-radius:20px;width:92%;max-width:550px;max-height:90vh;padding:25px}
+dialog::backdrop{background:#000b}
+label{display:block;margin-top:16px;margin-bottom:8px}
+input,textarea,select{width:100%;background:#090b10;color:white;border:1px solid #555;border-radius:10px;padding:14px;font-size:16px}
+textarea{min-height:100px}
+.close{float:right;background:#333;color:white;padding:10px}
+.full{width:100%;margin-top:20px}
+.notice{background:#211d15;border:1px solid #705c32;border-radius:12px;padding:15px;color:#e9c46a}
+#resultado{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -29,41 +42,58 @@ footer{text-align:center;padding:30px;color:#999}
 <p>TECNOLOGIA E INOVAÇÃO</p>
 <h1>Transforme suas ideias<br><span class="gold">em realidade.</span></h1>
 <p>Inteligência artificial e soluções digitais em um só lugar.</p>
-<button onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Explorar serviços</button>
+<button onclick="document.getElementById('servicos').scrollIntoView()">Explorar serviços</button>
 </div>
 
 <section id="servicos">
 <h2>Nossos serviços</h2>
+<p class="notice">Versão demonstrativa. Experimente os formulários utilizando informações fictícias. Nenhuma cobrança será realizada.</p>
 <div class="grid" id="catalogo"></div>
 </section>
 
 <section>
 <h2>Planos de assinatura</h2>
 <div class="grid">
-
 <div class="card">
 <h3>Plano Premium</h3>
 <div class="price">R$ 19,90/mês</div>
 <p>Ferramentas digitais com limites de utilização.</p>
-<button onclick="aviso()">Conhecer plano</button>
+<button onclick="abrirPlano('Premium','19,90')">Conhecer plano</button>
 </div>
-
 <div class="card">
 <h3>Plano Pro</h3>
 <div class="price">R$ 39,90/mês</div>
 <p>Mais recursos para profissionais e empresas.</p>
-<button onclick="aviso()">Conhecer plano</button>
+<button onclick="abrirPlano('Pro','39,90')">Conhecer plano</button>
 </div>
-
 </div>
 </section>
 
 <section>
 <div class="card">
 <h2>Pagamentos via Pix</h2>
-<p>Em breve. Plataforma em desenvolvimento, sem cobranças habilitadas.</p>
+<p>Em breve. Pagamentos e assinaturas ainda não estão habilitados.</p>
 </div>
 </section>
+
+<dialog id="janela">
+<button class="close" onclick="fechar()">✕</button>
+<h2 id="titulo"></h2>
+<div class="price" id="valor"></div>
+<p>Preencha com dados fictícios para testar.</p>
+
+<form id="pedido">
+<div id="campos"></div>
+<button class="full" type="submit">Visualizar pedido</button>
+</form>
+
+<div id="previa" hidden>
+<h3>Resumo do pedido</h3>
+<div id="resultado"></div>
+<p class="notice">Demonstração: o pedido não foi enviado, nenhum arquivo foi gerado e nenhum pagamento foi realizado.</p>
+<button class="full" onclick="voltar()">Editar informações</button>
+</div>
+</dialog>
 
 <footer>
 © 2026 Facilita Digital<br>
@@ -72,29 +102,175 @@ Tecnologia para facilitar sua vida.
 
 <script>
 const servicos=[
-["📄","Currículo profissional","Currículos personalizados.","4,90"],
-["📊","Apresentações","Slides modernos e profissionais.","9,90"],
-["📝","Documentos","Arquivos Word e PDF.","4,90"],
-["🎨","Criação de imagens","Artes digitais personalizadas.","5,90"],
-["💌","Convites digitais","Convites para eventos.","4,90"],
-["🤖","Assistente de IA","Assistência inteligente.","9,90"]
+{
+icone:"📄",
+nome:"Currículo profissional",
+descricao:"Currículos personalizados.",
+preco:"4,90",
+campos:[
+["Nome fictício","text"],
+["Cargo desejado","text"],
+["Escolaridade","text"],
+["Experiências profissionais","textarea"],
+["Cursos e habilidades","textarea"]
+]
+},
+{
+icone:"📊",
+nome:"Apresentações",
+descricao:"Slides modernos e profissionais.",
+preco:"9,90",
+campos:[
+["Tema da apresentação","text"],
+["Quantidade de slides","number"],
+["Estilo desejado","text"],
+["Informações adicionais","textarea"]
+]
+},
+{
+icone:"📝",
+nome:"Documentos",
+descricao:"Arquivos Word e PDF.",
+preco:"4,90",
+campos:[
+["Título do documento","text"],
+["Formato desejado: Word ou PDF","text"],
+["Descreva o documento","textarea"]
+]
+},
+{
+icone:"🎨",
+nome:"Criação de imagens",
+descricao:"Artes digitais personalizadas.",
+preco:"5,90",
+campos:[
+["Tipo de imagem","text"],
+["Cores desejadas","text"],
+["Descreva a imagem","textarea"]
+]
+},
+{
+icone:"💌",
+nome:"Convites digitais",
+descricao:"Convites personalizados para eventos.",
+preco:"4,90",
+campos:[
+["Tipo de evento","text"],
+["Nome fictício","text"],
+["Data fictícia","date"],
+["Tema e cores","text"],
+["Detalhes adicionais","textarea"]
+]
+},
+{
+icone:"🤖",
+nome:"Assistente de IA",
+descricao:"Assistência inteligente.",
+preco:"9,90",
+campos:[
+["Assunto","text"],
+["Como podemos ajudar?","textarea"]
+]
+}
 ];
 
-servicos.forEach(s=>{
-document.getElementById("catalogo").innerHTML+=`
+const catalogo=document.getElementById("catalogo");
+const janela=document.getElementById("janela");
+const pedido=document.getElementById("pedido");
+const previa=document.getElementById("previa");
+let selecionado=null;
+
+servicos.forEach((s,i)=>{
+catalogo.innerHTML+=`
 <div class="card">
-<h1>${s[0]}</h1>
-<h3>${s[1]}</h3>
-<p>${s[2]}</p>
-<div class="price">R$ ${s[3]}</div>
-<button onclick="aviso()">Conhecer serviço</button>
+<div class="emoji">${s.icone}</div>
+<h3>${s.nome}</h3>
+<p>${s.descricao}</p>
+<div class="price">R$ ${s.preco}</div>
+<button onclick="abrirServico(${i})">Conhecer serviço</button>
 </div>`;
 });
 
-function aviso(){
-alert("Funcionalidade em desenvolvimento.");
+function abrirServico(i){
+abrir(servicos[i]);
+}
+
+function abrirPlano(nome,preco){
+abrir({
+nome:"Plano "+nome,
+preco:preco+"/mês",
+campos:[
+["Nome fictício","text"],
+["Objetivo de utilização","textarea"]
+]
+});
+}
+
+function abrir(s){
+selecionado=s;
+document.getElementById("titulo").textContent=s.nome;
+document.getElementById("valor").textContent="R$ "+s.preco;
+
+const campos=document.getElementById("campos");
+campos.replaceChildren();
+
+s.campos.forEach((campo,i)=>{
+const label=document.createElement("label");
+label.textContent=campo[0];
+label.htmlFor="campo"+i;
+
+const input=document.createElement(
+campo[1]==="textarea"?"textarea":"input"
+);
+
+input.id="campo"+i;
+input.name=campo[0];
+input.required=i===0;
+input.maxLength=2000;
+
+if(campo[1]!=="textarea"){
+input.type=campo[1];
+}
+
+if(campo[1]==="number"){
+input.min=1;
+input.max=50;
+}
+
+campos.append(label,input);
+});
+
+pedido.hidden=false;
+previa.hidden=true;
+janela.showModal();
+}
+
+pedido.addEventListener("submit",function(e){
+e.preventDefault();
+
+const dados=new FormData(pedido);
+let resumo="Serviço: "+selecionado.nome+
+"\nValor: R$ "+selecionado.preco+"\n\n";
+
+for(const [nome,valor] of dados.entries()){
+if(valor)resumo+=nome+": "+valor+"\n\n";
+}
+
+document.getElementById("resultado").textContent=resumo;
+pedido.hidden=true;
+previa.hidden=false;
+});
+
+function voltar(){
+previa.hidden=true;
+pedido.hidden=false;
+}
+
+function fechar(){
+janela.close();
+pedido.reset();
+document.getElementById("resultado").textContent="";
 }
 </script>
-
 </body>
 </html>
