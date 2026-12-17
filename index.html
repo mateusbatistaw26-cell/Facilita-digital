@@ -1,10 +1,11 @@
- 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facilita Digital</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -42,6 +43,7 @@ textarea{min-height:90px;resize:vertical}
 #curriculo.premium h1{text-align:center}
 #curriculo.premium .contato{text-align:center}
 #curriculo.classico{border-top:3px solid var(--accent)}
+
 @media print{
 @page{size:A4;margin:15mm}
 body{background:white!important}
@@ -55,15 +57,19 @@ dialog::backdrop{display:none}
 }
 </style>
 </head>
+
 <body>
 
 <header>✦ Facilita Digital</header>
 
 <div class="hero">
 <p>TECNOLOGIA E INOVAÇÃO</p>
-<h1>Transforme suas ideias<br><span class="gold">em realidade.</span></h1>
+<h1>Transforme suas ideias<br>
+<span class="gold">em realidade.</span></h1>
 <p>Inteligência artificial e soluções digitais em um só lugar.</p>
-<button onclick="document.getElementById('servicos').scrollIntoView()">Explorar serviços</button>
+<button onclick="document.getElementById('servicos').scrollIntoView()">
+Explorar serviços
+</button>
 </div>
 
 <section id="servicos">
@@ -73,19 +79,23 @@ dialog::backdrop{display:none}
 
 <section>
 <h2>Planos de assinatura</h2>
+
 <div class="grid">
+
 <div class="card">
 <h3>Plano Premium</h3>
 <div class="price">R$ 19,90/mês</div>
 <p>Ferramentas digitais com limites de utilização.</p>
 <button onclick="aviso()">Conhecer plano</button>
 </div>
+
 <div class="card">
 <h3>Plano Pro</h3>
 <div class="price">R$ 39,90/mês</div>
 <p>Mais recursos para profissionais e empresas.</p>
 <button onclick="aviso()">Conhecer plano</button>
 </div>
+
 </div>
 </section>
 
@@ -102,34 +112,65 @@ Tecnologia para facilitar sua vida.
 </footer>
 
 <dialog id="janela">
+
 <button class="close" onclick="fechar()">×</button>
+
 <h2 id="titulo"></h2>
+
 <div class="price" id="valor"></div>
+
 <p>Versão de teste. Utilize dados fictícios.</p>
 
 <form id="pedido">
+
 <div id="campos"></div>
-<button type="submit" class="full">Gerar prévia</button>
+
+<button type="submit" class="full">
+Gerar prévia
+</button>
+
 </form>
 
 <div id="previa" hidden>
+
 <h2>Prévia do documento</h2>
+
 <div id="curriculo" hidden></div>
+
 <div id="resultado"></div>
-<button id="pdf" class="full" onclick="window.print()">Salvar ou imprimir PDF</button>
-<p class="notice">Demonstração gratuita. Nenhuma cobrança ou envio de pedido será realizado.</p>
-<button class="full" onclick="voltar()">Editar informações</button>
-<button class="full" onclick="fechar()">Fechar</button>
+
+<button id="pdf" class="full" onclick="baixarPDF()">
+Baixar PDF
+</button>
+
+<p class="notice">
+Demonstração gratuita. Nenhuma cobrança ou envio de pedido será realizado.
+</p>
+
+<button class="full" onclick="voltar()">
+Editar informações
+</button>
+
+<button class="full" onclick="fechar()">
+Fechar
+</button>
+
 </div>
+
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
 <script>
+
 const servicos=[
+
 {
 icone:"📄",
 nome:"Currículo profissional",
 descricao:"Currículos personalizados com três modelos.",
 preco:"4,90",
+
 campos:[
 ["nome","Nome completo","text",true],
 ["cargo","Cargo desejado","text",true],
@@ -144,41 +185,69 @@ campos:[
 ["idiomas","Idiomas","text",false]
 ]
 },
+
 {
 icone:"📊",
 nome:"Apresentações",
 descricao:"Slides modernos e profissionais.",
 preco:"9,90",
-campos:[["tema","Tema","text",true],["quantidade","Quantidade de slides","number",true],["detalhes","Informações adicionais","textarea",false]]
+
+campos:[
+["tema","Tema","text",true],
+["quantidade","Quantidade de slides","number",true],
+["detalhes","Informações adicionais","textarea",false]
+]
 },
+
 {
 icone:"📝",
 nome:"Documentos",
 descricao:"Arquivos Word e PDF.",
 preco:"4,90",
-campos:[["titulo","Título","text",true],["conteudo","Conteúdo desejado","textarea",true]]
+
+campos:[
+["titulo","Título","text",true],
+["conteudo","Conteúdo desejado","textarea",true]
+]
 },
+
 {
 icone:"🎨",
 nome:"Criação de imagens",
 descricao:"Artes digitais personalizadas.",
 preco:"5,90",
-campos:[["descricao","Descreva a imagem","textarea",true],["estilo","Estilo desejado","text",false]]
+
+campos:[
+["descricao","Descreva a imagem","textarea",true],
+["estilo","Estilo desejado","text",false]
+]
 },
+
 {
 icone:"💌",
 nome:"Convites digitais",
 descricao:"Convites para eventos.",
 preco:"4,90",
-campos:[["evento","Nome do evento","text",true],["data","Data","date",true],["local","Local","text",true],["detalhes","Informações adicionais","textarea",false]]
+
+campos:[
+["evento","Nome do evento","text",true],
+["data","Data","date",true],
+["local","Local","text",true],
+["detalhes","Informações adicionais","textarea",false]
+]
 },
+
 {
 icone:"🤖",
 nome:"Assistente de IA",
 descricao:"Assistência inteligente.",
 preco:"9,90",
-campos:[["pergunta","Como podemos ajudar?","textarea",true]]
+
+campos:[
+["pergunta","Como podemos ajudar?","textarea",true]
+]
 }
+
 ];
 
 const janela=document.getElementById("janela");
@@ -191,133 +260,427 @@ const pdf=document.getElementById("pdf");
 
 let selecionado;
 let indice;
+let dadosCV=null;
 
 servicos.forEach((s,i)=>{
+
 document.getElementById("catalogo").innerHTML+=`
+
 <div class="card">
+
 <div class="emoji">${s.icone}</div>
+
 <h3>${s.nome}</h3>
+
 <p>${s.descricao}</p>
+
 <div class="price">R$ ${s.preco}</div>
-<button onclick="abrir(${i})">Conhecer serviço</button>
+
+<button onclick="abrir(${i})">
+Conhecer serviço
+</button>
+
 </div>`;
+
 });
 
 function abrir(i){
+
 indice=i;
+
 selecionado=servicos[i];
+
 document.getElementById("titulo").textContent=selecionado.nome;
+
 document.getElementById("valor").textContent="R$ "+selecionado.preco;
+
 campos.replaceChildren();
 
 if(i===0){
+
 campos.innerHTML=`
+
 <label for="modelo">Modelo do currículo</label>
+
 <select name="modelo" id="modelo">
+
 <option value="classico">Clássico</option>
+
 <option value="moderno">Moderno</option>
-<option value="premium">Premium</option>
+
+<option value="premium">Executivo</option>
+
 </select>
+
 <label for="cor">Cor do currículo</label>
+
 <select name="cor" id="cor">
+
 <option value="#254d78">Azul profissional</option>
+
 <option value="#222222">Preto elegante</option>
+
 <option value="#98732d">Dourado premium</option>
+
 <option value="#25654a">Verde sofisticado</option>
+
 </select>`;
+
 }
 
 selecionado.campos.forEach(([nome,texto,tipo,obrigatorio])=>{
+
 const label=document.createElement("label");
+
 label.textContent=texto;
+
 label.htmlFor="campo_"+nome;
-const input=document.createElement(tipo==="textarea"?"textarea":"input");
-if(tipo!=="textarea")input.type=tipo;
+
+const input=document.createElement(
+tipo==="textarea"?"textarea":"input"
+);
+
+if(tipo!=="textarea"){
+input.type=tipo;
+}
+
 input.id="campo_"+nome;
+
 input.name=nome;
+
 input.required=obrigatorio;
+
 input.maxLength=tipo==="textarea"?2500:200;
-if(tipo==="number"){input.min=1;input.max=100;}
+
+if(tipo==="number"){
+input.min=1;
+input.max=100;
+}
+
 campos.append(label,input);
+
 });
 
 pedido.hidden=false;
+
 previa.hidden=true;
+
 janela.showModal();
+
 }
 
 function adicionar(tag,texto,classe){
+
 if(!texto)return;
+
 const elemento=document.createElement(tag);
+
 elemento.textContent=texto;
-if(classe)elemento.className=classe;
+
+if(classe){
+elemento.className=classe;
+}
+
 curriculo.appendChild(elemento);
+
 }
 
 function bloco(titulo,texto){
+
 if(!texto||!texto.trim())return;
+
 adicionar("h3",titulo);
+
 adicionar("p",texto);
+
 }
 
 pedido.addEventListener("submit",function(e){
+
 e.preventDefault();
 
 const d=Object.fromEntries(new FormData(pedido));
+
 curriculo.replaceChildren();
+
 resultado.textContent="";
 
 if(indice===0){
+
+dadosCV=d;
+
 curriculo.hidden=false;
+
 pdf.hidden=false;
+
 curriculo.className=d.modelo;
+
 curriculo.style.setProperty("--accent",d.cor);
 
 adicionar("h1",d.nome);
-adicionar("p",d.cargo);
-adicionar("p",[d.email,d.telefone,d.cidade].filter(Boolean).join(" | "),"contato");
 
-bloco("OBJETIVO PROFISSIONAL",d.objetivo||"Busco uma oportunidade na área de "+d.cargo+".");
+adicionar("p",d.cargo);
+
+adicionar(
+"p",
+[d.email,d.telefone,d.cidade].filter(Boolean).join(" | "),
+"contato"
+);
+
+bloco(
+"OBJETIVO PROFISSIONAL",
+d.objetivo||"Busco uma oportunidade na área de "+d.cargo+"."
+);
+
 bloco("FORMAÇÃO ACADÊMICA",d.escolaridade);
+
 bloco("EXPERIÊNCIA PROFISSIONAL",d.experiencia);
+
 bloco("CURSOS E QUALIFICAÇÕES",d.cursos);
+
 bloco("HABILIDADES",d.habilidades);
+
 bloco("IDIOMAS",d.idiomas);
 
 }else{
+
 curriculo.hidden=true;
+
 pdf.hidden=true;
 
-let resumo="Serviço: "+selecionado.nome+"\nValor: R$ "+selecionado.preco+"\n\n";
+let resumo="Serviço: "+selecionado.nome+
+"\nValor: R$ "+selecionado.preco+"\n\n";
 
 selecionado.campos.forEach(([nome,texto])=>{
-if(d[nome])resumo+=texto+": "+d[nome]+"\n\n";
+
+if(d[nome]){
+resumo+=texto+": "+d[nome]+"\n\n";
+}
+
 });
 
 resultado.textContent=resumo;
+
 }
 
 pedido.hidden=true;
+
 previa.hidden=false;
+
 janela.scrollTop=0;
+
 });
 
 function voltar(){
+
 previa.hidden=true;
+
 pedido.hidden=false;
+
 janela.scrollTop=0;
+
 }
 
 function fechar(){
+
+dadosCV=null;
+
 janela.close();
+
 pedido.reset();
+
 curriculo.replaceChildren();
+
 resultado.textContent="";
+
+}
+
+function baixarPDF(){
+
+if(!dadosCV || indice!==0)return;
+
+if(!window.jspdf){
+
+alert("Não foi possível carregar o gerador de PDF. Atualize a página e tente novamente.");
+
+return;
+
+}
+
+try{
+
+const d=dadosCV;
+
+const doc=new window.jspdf.jsPDF({
+unit:"mm",
+format:"a4"
+});
+
+const cor=d.cor||"#254d78";
+
+const executivo=d.modelo==="premium";
+
+const moderno=d.modelo==="moderno";
+
+const fonte=executivo?"times":"helvetica";
+
+const x=moderno?23:17;
+
+const direita=193;
+
+const largura=direita-x;
+
+let y=20;
+
+function decorar(){
+
+doc.setFillColor(cor);
+
+if(moderno){
+
+doc.rect(0,0,7,297,"F");
+
+}else{
+
+doc.rect(17,12,176,executivo?3:0.8,"F");
+
+}
+
+}
+
+function espaco(h){
+
+if(y+h>280){
+
+doc.addPage();
+
+decorar();
+
+y=20;
+
+}
+
+}
+
+function texto(t,tamanho,estilo,tinta,centro=false){
+
+if(!t)return;
+
+doc.setFont(fonte,estilo);
+
+doc.setFontSize(tamanho);
+
+doc.setTextColor(tinta);
+
+const linhas=doc.splitTextToSize(
+String(t),
+largura
+);
+
+const passo=tamanho*0.43;
+
+for(const linha of linhas){
+
+espaco(passo);
+
+doc.text(
+linha,
+centro?(x+direita)/2:x,
+y,
+{align:centro?"center":"left"}
+);
+
+y+=passo;
+
+}
+
+}
+
+function secao(t,v){
+
+if(!v||!v.trim())return;
+
+espaco(17);
+
+y+=4;
+
+texto(t,11,"bold",cor);
+
+doc.setDrawColor(cor);
+
+doc.setLineWidth(0.25);
+
+doc.line(x,y-1,direita,y-1);
+
+y+=4;
+
+texto(v,10.5,"normal","#252525");
+
+y+=2;
+
+}
+
+decorar();
+
+texto(d.nome,23,"bold",cor,executivo);
+
+texto(d.cargo,12,"normal","#333333",executivo);
+
+texto(
+[d.email,d.telefone,d.cidade].filter(Boolean).join(" | "),
+9,
+"normal",
+"#444444",
+executivo
+);
+
+y+=3;
+
+secao(
+"OBJETIVO PROFISSIONAL",
+d.objetivo||"Busco uma oportunidade na área de "+d.cargo+"."
+);
+
+secao("FORMAÇÃO ACADÊMICA",d.escolaridade);
+
+secao("EXPERIÊNCIA PROFISSIONAL",d.experiencia);
+
+secao("CURSOS E QUALIFICAÇÕES",d.cursos);
+
+secao("HABILIDADES",d.habilidades);
+
+secao("IDIOMAS",d.idiomas);
+
+doc.setProperties({
+title:"Currículo - "+d.nome
+});
+
+const nome=d.nome
+.normalize("NFC")
+.replace(/[\\/:*?"<>|\x00-\x1f]/g,"")
+.trim()
+.replace(/\s+/g,"_")
+.slice(0,100)||"Cliente";
+
+doc.save("Curriculo_"+nome+".pdf");
+
+}catch(e){
+
+console.error(e);
+
+alert("Não foi possível gerar o PDF. Tente novamente.");
+
+}
+
 }
 
 function aviso(){
+
 alert("Plano em desenvolvimento. Nenhuma cobrança será realizada.");
+
 }
+
 </script>
+
 </body>
 </html>
