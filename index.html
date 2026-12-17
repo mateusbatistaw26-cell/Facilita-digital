@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,30 +8,51 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#090b10;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px;border-bottom:1px solid #403522;color:#e9c46a;font-size:24px;font-weight:bold}
-.hero{text-align:center;padding:70px 20px;background:linear-gradient(#302619,#090b10)}
+body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif}
+header{padding:24px;border-bottom:1px solid #403522;font-size:25px;font-weight:bold;color:#e9c46a}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(#302619,#090b10)}
 h1{font-size:38px;line-height:1.2}
 h2{text-align:center}
 .gold,.price{color:#e9c46a}
 p{color:#b8bbc5;line-height:1.6}
 section{padding:25px;max-width:1200px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:#13161e;border:1px solid #403522;border-radius:20px;padding:25px}
-.emoji{font-size:38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#13161e;border:1px solid #403522;border-radius:18px;padding:25px}
+.emoji{font-size:36px}
 .price{font-size:28px;font-weight:bold;margin:20px 0}
-button{background:linear-gradient(135deg,#f4d58a,#b98b35);color:#17130b;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
+button{background:linear-gradient(135deg,#f4d58a,#b28e40);color:#111;border:0;border-radius:10px;padding:15px 22px;font-size:16px;font-weight:bold;cursor:pointer}
 button:hover{opacity:.9}
 footer{text-align:center;padding:35px;color:#999}
-dialog{background:#13161e;color:white;border:1px solid #e9c46a;border-radius:20px;width:92%;max-width:550px;max-height:90vh;padding:25px}
+dialog{background:#13161e;color:white;border:1px solid #e9c46a;border-radius:18px;width:94%;max-width:850px;max-height:90dvh;overflow:auto;padding:22px}
 dialog::backdrop{background:#000b}
-label{display:block;margin-top:16px;margin-bottom:8px}
-input,textarea,select{width:100%;background:#090b10;color:white;border:1px solid #555;border-radius:10px;padding:14px;font-size:16px}
-textarea{min-height:100px}
-.close{float:right;background:#333;color:white;padding:10px}
-.full{width:100%;margin-top:20px}
-.notice{background:#211d15;border:1px solid #705c32;border-radius:12px;padding:15px;color:#e9c46a}
+label{display:block;margin:16px 0 8px}
+input,textarea,select{width:100%;background:#090b10;color:white;border:1px solid #555;border-radius:9px;padding:13px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.close{float:right;background:#333;color:white;padding:10px 15px}
+.full{width:100%;margin-top:15px}
+.notice{background:#211d15;border:1px solid #705c30;color:#e9c46a;padding:15px;border-radius:10px}
+[hidden]{display:none!important}
 #resultado{white-space:pre-wrap;overflow-wrap:anywhere}
+#curriculo{background:white;color:#222;padding:28px;margin:20px 0;overflow-wrap:anywhere;--accent:#254d78}
+#curriculo h1{font-size:28px;margin:0 0 8px;color:var(--accent)}
+#curriculo h3{font-size:16px;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:7px;margin-top:22px}
+#curriculo p{color:#333;font-size:14px;white-space:pre-wrap;margin:7px 0}
+#curriculo.moderno{border-left:12px solid var(--accent)}
+#curriculo.premium{border-top:14px solid var(--accent);font-family:Georgia,serif}
+#curriculo.premium h1{text-align:center}
+#curriculo.premium .contato{text-align:center}
+#curriculo.classico{border-top:3px solid var(--accent)}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:white!important}
+body>*:not(dialog){display:none!important}
+dialog[open]{position:static!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:white!important}
+dialog>*:not(#previa){display:none!important}
+#previa>*:not(#curriculo){display:none!important}
+#curriculo{margin:0;padding:15px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+dialog::backdrop{display:none}
+#curriculo h3{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -47,7 +68,6 @@ textarea{min-height:100px}
 
 <section id="servicos">
 <h2>Nossos serviços</h2>
-<p class="notice">Versão demonstrativa. Experimente os formulários utilizando informações fictícias. Nenhuma cobrança será realizada.</p>
 <div class="grid" id="catalogo"></div>
 </section>
 
@@ -58,13 +78,13 @@ textarea{min-height:100px}
 <h3>Plano Premium</h3>
 <div class="price">R$ 19,90/mês</div>
 <p>Ferramentas digitais com limites de utilização.</p>
-<button onclick="abrirPlano('Premium','19,90')">Conhecer plano</button>
+<button onclick="aviso()">Conhecer plano</button>
 </div>
 <div class="card">
 <h3>Plano Pro</h3>
 <div class="price">R$ 39,90/mês</div>
 <p>Mais recursos para profissionais e empresas.</p>
-<button onclick="abrirPlano('Pro','39,90')">Conhecer plano</button>
+<button onclick="aviso()">Conhecer plano</button>
 </div>
 </div>
 </section>
@@ -72,47 +92,56 @@ textarea{min-height:100px}
 <section>
 <div class="card">
 <h2>Pagamentos via Pix</h2>
-<p>Em breve. Pagamentos e assinaturas ainda não estão habilitados.</p>
+<p>Em breve. Plataforma em desenvolvimento, sem cobranças habilitadas.</p>
 </div>
 </section>
-
-<dialog id="janela">
-<button class="close" onclick="fechar()">✕</button>
-<h2 id="titulo"></h2>
-<div class="price" id="valor"></div>
-<p>Preencha com dados fictícios para testar.</p>
-
-<form id="pedido">
-<div id="campos"></div>
-<button class="full" type="submit">Visualizar pedido</button>
-</form>
-
-<div id="previa" hidden>
-<h3>Resumo do pedido</h3>
-<div id="resultado"></div>
-<p class="notice">Demonstração: o pedido não foi enviado, nenhum arquivo foi gerado e nenhum pagamento foi realizado.</p>
-<button class="full" onclick="voltar()">Editar informações</button>
-</div>
-</dialog>
 
 <footer>
 © 2026 Facilita Digital<br>
 Tecnologia para facilitar sua vida.
 </footer>
 
+<dialog id="janela">
+<button class="close" onclick="fechar()">×</button>
+<h2 id="titulo"></h2>
+<div class="price" id="valor"></div>
+<p>Versão de teste. Utilize dados fictícios.</p>
+
+<form id="pedido">
+<div id="campos"></div>
+<button type="submit" class="full">Gerar prévia</button>
+</form>
+
+<div id="previa" hidden>
+<h2>Prévia do documento</h2>
+<div id="curriculo" hidden></div>
+<div id="resultado"></div>
+<button id="pdf" class="full" onclick="window.print()">Salvar ou imprimir PDF</button>
+<p class="notice">Demonstração gratuita. Nenhuma cobrança ou envio de pedido será realizado.</p>
+<button class="full" onclick="voltar()">Editar informações</button>
+<button class="full" onclick="fechar()">Fechar</button>
+</div>
+</dialog>
+
 <script>
 const servicos=[
 {
 icone:"📄",
 nome:"Currículo profissional",
-descricao:"Currículos personalizados.",
+descricao:"Currículos personalizados com três modelos.",
 preco:"4,90",
 campos:[
-["Nome fictício","text"],
-["Cargo desejado","text"],
-["Escolaridade","text"],
-["Experiências profissionais","textarea"],
-["Cursos e habilidades","textarea"]
+["nome","Nome completo","text",true],
+["cargo","Cargo desejado","text",true],
+["email","E-mail","email",false],
+["telefone","Telefone","tel",false],
+["cidade","Cidade e estado","text",false],
+["objetivo","Objetivo profissional","textarea",false],
+["escolaridade","Escolaridade","textarea",true],
+["experiencia","Experiências profissionais","textarea",false],
+["cursos","Cursos e qualificações","textarea",false],
+["habilidades","Habilidades","textarea",false],
+["idiomas","Idiomas","text",false]
 ]
 },
 {
@@ -120,123 +149,95 @@ icone:"📊",
 nome:"Apresentações",
 descricao:"Slides modernos e profissionais.",
 preco:"9,90",
-campos:[
-["Tema da apresentação","text"],
-["Quantidade de slides","number"],
-["Estilo desejado","text"],
-["Informações adicionais","textarea"]
-]
+campos:[["tema","Tema","text",true],["quantidade","Quantidade de slides","number",true],["detalhes","Informações adicionais","textarea",false]]
 },
 {
 icone:"📝",
 nome:"Documentos",
 descricao:"Arquivos Word e PDF.",
 preco:"4,90",
-campos:[
-["Título do documento","text"],
-["Formato desejado: Word ou PDF","text"],
-["Descreva o documento","textarea"]
-]
+campos:[["titulo","Título","text",true],["conteudo","Conteúdo desejado","textarea",true]]
 },
 {
 icone:"🎨",
 nome:"Criação de imagens",
 descricao:"Artes digitais personalizadas.",
 preco:"5,90",
-campos:[
-["Tipo de imagem","text"],
-["Cores desejadas","text"],
-["Descreva a imagem","textarea"]
-]
+campos:[["descricao","Descreva a imagem","textarea",true],["estilo","Estilo desejado","text",false]]
 },
 {
 icone:"💌",
 nome:"Convites digitais",
-descricao:"Convites personalizados para eventos.",
+descricao:"Convites para eventos.",
 preco:"4,90",
-campos:[
-["Tipo de evento","text"],
-["Nome fictício","text"],
-["Data fictícia","date"],
-["Tema e cores","text"],
-["Detalhes adicionais","textarea"]
-]
+campos:[["evento","Nome do evento","text",true],["data","Data","date",true],["local","Local","text",true],["detalhes","Informações adicionais","textarea",false]]
 },
 {
 icone:"🤖",
 nome:"Assistente de IA",
 descricao:"Assistência inteligente.",
 preco:"9,90",
-campos:[
-["Assunto","text"],
-["Como podemos ajudar?","textarea"]
-]
+campos:[["pergunta","Como podemos ajudar?","textarea",true]]
 }
 ];
 
-const catalogo=document.getElementById("catalogo");
 const janela=document.getElementById("janela");
 const pedido=document.getElementById("pedido");
 const previa=document.getElementById("previa");
-let selecionado=null;
+const campos=document.getElementById("campos");
+const curriculo=document.getElementById("curriculo");
+const resultado=document.getElementById("resultado");
+const pdf=document.getElementById("pdf");
+
+let selecionado;
+let indice;
 
 servicos.forEach((s,i)=>{
-catalogo.innerHTML+=`
+document.getElementById("catalogo").innerHTML+=`
 <div class="card">
 <div class="emoji">${s.icone}</div>
 <h3>${s.nome}</h3>
 <p>${s.descricao}</p>
 <div class="price">R$ ${s.preco}</div>
-<button onclick="abrirServico(${i})">Conhecer serviço</button>
+<button onclick="abrir(${i})">Conhecer serviço</button>
 </div>`;
 });
 
-function abrirServico(i){
-abrir(servicos[i]);
-}
-
-function abrirPlano(nome,preco){
-abrir({
-nome:"Plano "+nome,
-preco:preco+"/mês",
-campos:[
-["Nome fictício","text"],
-["Objetivo de utilização","textarea"]
-]
-});
-}
-
-function abrir(s){
-selecionado=s;
-document.getElementById("titulo").textContent=s.nome;
-document.getElementById("valor").textContent="R$ "+s.preco;
-
-const campos=document.getElementById("campos");
+function abrir(i){
+indice=i;
+selecionado=servicos[i];
+document.getElementById("titulo").textContent=selecionado.nome;
+document.getElementById("valor").textContent="R$ "+selecionado.preco;
 campos.replaceChildren();
 
-s.campos.forEach((campo,i)=>{
+if(i===0){
+campos.innerHTML=`
+<label for="modelo">Modelo do currículo</label>
+<select name="modelo" id="modelo">
+<option value="classico">Clássico</option>
+<option value="moderno">Moderno</option>
+<option value="premium">Premium</option>
+</select>
+<label for="cor">Cor do currículo</label>
+<select name="cor" id="cor">
+<option value="#254d78">Azul profissional</option>
+<option value="#222222">Preto elegante</option>
+<option value="#98732d">Dourado premium</option>
+<option value="#25654a">Verde sofisticado</option>
+</select>`;
+}
+
+selecionado.campos.forEach(([nome,texto,tipo,obrigatorio])=>{
 const label=document.createElement("label");
-label.textContent=campo[0];
-label.htmlFor="campo"+i;
-
-const input=document.createElement(
-campo[1]==="textarea"?"textarea":"input"
-);
-
-input.id="campo"+i;
-input.name=campo[0];
-input.required=i===0;
-input.maxLength=2000;
-
-if(campo[1]!=="textarea"){
-input.type=campo[1];
-}
-
-if(campo[1]==="number"){
-input.min=1;
-input.max=50;
-}
-
+label.textContent=texto;
+label.htmlFor="campo_"+nome;
+const input=document.createElement(tipo==="textarea"?"textarea":"input");
+if(tipo!=="textarea")input.type=tipo;
+input.id="campo_"+nome;
+input.name=nome;
+input.required=obrigatorio;
+input.maxLength=tipo==="textarea"?2500:200;
+if(tipo==="number"){input.min=1;input.max=100;}
 campos.append(label,input);
 });
 
@@ -245,31 +246,77 @@ previa.hidden=true;
 janela.showModal();
 }
 
+function adicionar(tag,texto,classe){
+if(!texto)return;
+const elemento=document.createElement(tag);
+elemento.textContent=texto;
+if(classe)elemento.className=classe;
+curriculo.appendChild(elemento);
+}
+
+function bloco(titulo,texto){
+if(!texto||!texto.trim())return;
+adicionar("h3",titulo);
+adicionar("p",texto);
+}
+
 pedido.addEventListener("submit",function(e){
 e.preventDefault();
 
-const dados=new FormData(pedido);
-let resumo="Serviço: "+selecionado.nome+
-"\nValor: R$ "+selecionado.preco+"\n\n";
+const d=Object.fromEntries(new FormData(pedido));
+curriculo.replaceChildren();
+resultado.textContent="";
 
-for(const [nome,valor] of dados.entries()){
-if(valor)resumo+=nome+": "+valor+"\n\n";
+if(indice===0){
+curriculo.hidden=false;
+pdf.hidden=false;
+curriculo.className=d.modelo;
+curriculo.style.setProperty("--accent",d.cor);
+
+adicionar("h1",d.nome);
+adicionar("p",d.cargo);
+adicionar("p",[d.email,d.telefone,d.cidade].filter(Boolean).join(" | "),"contato");
+
+bloco("OBJETIVO PROFISSIONAL",d.objetivo||"Busco uma oportunidade na área de "+d.cargo+".");
+bloco("FORMAÇÃO ACADÊMICA",d.escolaridade);
+bloco("EXPERIÊNCIA PROFISSIONAL",d.experiencia);
+bloco("CURSOS E QUALIFICAÇÕES",d.cursos);
+bloco("HABILIDADES",d.habilidades);
+bloco("IDIOMAS",d.idiomas);
+
+}else{
+curriculo.hidden=true;
+pdf.hidden=true;
+
+let resumo="Serviço: "+selecionado.nome+"\nValor: R$ "+selecionado.preco+"\n\n";
+
+selecionado.campos.forEach(([nome,texto])=>{
+if(d[nome])resumo+=texto+": "+d[nome]+"\n\n";
+});
+
+resultado.textContent=resumo;
 }
 
-document.getElementById("resultado").textContent=resumo;
 pedido.hidden=true;
 previa.hidden=false;
+janela.scrollTop=0;
 });
 
 function voltar(){
 previa.hidden=true;
 pedido.hidden=false;
+janela.scrollTop=0;
 }
 
 function fechar(){
 janela.close();
 pedido.reset();
-document.getElementById("resultado").textContent="";
+curriculo.replaceChildren();
+resultado.textContent="";
+}
+
+function aviso(){
+alert("Plano em desenvolvimento. Nenhuma cobrança será realizada.");
 }
 </script>
 </body>
